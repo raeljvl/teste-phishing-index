@@ -3,26 +3,13 @@ import sqlite3
 
 app = Flask(__name__)
 
-def conectar():
-    return sqlite3.connect("usuarios.db")
+@app.route("/")
+def home():
+    return "FUNCIONANDO! TO NO GAME PORRA"
 
 @app.route("/login", methods=["POST"])
 def login():
-    data = request.json
-    user = data["usuario"]
-    senha = data["senha"]
+    return jsonify({"status": "ok"})
 
-    conn = conectar()
-    cursor = conn.cursor()
-
-    cursor.execute("SELECT * FROM usuarios WHERE usuario=? AND senha=?", (user, senha))
-    resultado = cursor.fetchone()
-
-    conn.close()
-
-    if resultado:
-        return jsonify({"status": "ok"})
-    else:
-        return jsonify({"status": "erro"})
-
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
