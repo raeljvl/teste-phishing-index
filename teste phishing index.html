@@ -1,0 +1,27 @@
+<script>
+async function login(event) {
+    event.preventDefault();
+
+    const user = document.getElementById("usuario").value;
+    const pass = document.getElementById("senha").value;
+
+    const resposta = await fetch("http://127.0.0.1:5000/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            usuario: user,
+            senha: pass
+        })
+    });
+
+    const dados = await resposta.json();
+
+    if(dados.status === "ok") {
+        alert("Login sucesso 🔥");
+    } else {
+        alert("Login inválido ❌");
+    }
+}
+</script>
